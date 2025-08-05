@@ -851,7 +851,7 @@
         // Simple chart drawing for demonstration
         function drawChart(canvasId, data, label) {
             const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
+            if (!canvas || data.length === 0) return;
             
             const ctx = canvas.getContext('2d');
             const width = canvas.width;
@@ -872,13 +872,13 @@
             }
             
             // Draw data line
+            const maxValue = Math.max(...data) * 1.2;
             ctx.strokeStyle = '#4285f4';
             ctx.lineWidth = 3;
             ctx.beginPath();
-            
+
             data.forEach((point, index) => {
-                const x = (index / (data.length - 1)) * width;
-                const maxValue = Math.max(...data) * 1.2;
+                const x = data.length === 1 ? width / 2 : (index / (data.length - 1)) * width;
                 const y = height - (point / maxValue) * height;
                 
                 if (index === 0) {
@@ -3756,7 +3756,7 @@
         // Simple chart drawing for demonstration
         function drawChart(canvasId, data, label) {
             const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
+            if (!canvas || data.length === 0) return;
             
             const ctx = canvas.getContext('2d');
             const width = canvas.width;
@@ -3777,13 +3777,13 @@
             }
             
             // Draw data line
+            const maxValue = Math.max(...data) * 1.2;
             ctx.strokeStyle = '#4285f4';
             ctx.lineWidth = 3;
             ctx.beginPath();
-            
+
             data.forEach((point, index) => {
-                const x = (index / (data.length - 1)) * width;
-                const maxValue = Math.max(...data) * 1.2;
+                const x = data.length === 1 ? width / 2 : (index / (data.length - 1)) * width;
                 const y = height - (point / maxValue) * height;
                 
                 if (index === 0) {
